@@ -174,13 +174,31 @@ fun LoginScreen(
                     },//fin trail
                     modifier = Modifier.fillMaxWidth(0.9f)
                 )
+                if(state.error != null){
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(state.error?:"",
+                        color = MaterialTheme.colorScheme.primary,
+                        fontWeight = FontWeight.Bold)
+                }//fin state
 
 // agregar un espacio entre la imagen y el boton
 
                 Spacer(modifier = Modifier.height(66.dp))
 
-                Button(onClick = {/* accion futura*/}){
-                    Text("Presioname")
+                Button(onClick = {/* accion futura*/
+                    vm.submit {
+                        user -> navController.navigate("muestraDatos/$user") // navega a pantalla muestradatos, pasando el parametro user
+                        {
+                            popUpTo("login"){inclusive = true} //no volver a login
+                            launchSingleTop = true //evita creacion de nueva instancia
+                        } //FIN NAVIGATE
+                    }//fin submit
+                }, //fin onclick
+                    enabled = !state.isLoading,
+                    modifier = Modifier.fillMaxWidth(0.4f)
+                )
+                {
+                    Text(if(state.isLoading) "Validando" else "Log in")
                 } // fin boton
 
 
